@@ -1,0 +1,17 @@
+{
+ "canvas": [
+  230,
+  150
+ ],
+ "animations": {
+  "sit": 7,
+  "walk": 8,
+  "run": 8,
+  "sitdown": 7,
+  "groom": 7,
+  "liedown": 7,
+  "sleep": 7,
+  "stretch": 7,
+  "wave": 7
+ }
+}
