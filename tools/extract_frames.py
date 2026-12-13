@@ -85,6 +85,11 @@ wave = cut_sheet(wave_sheet, cut_h=2 * CUT_H, work_w=2 * WORK_W)[-1]
 k = height(cut["sit"][0]) / height(wave[0])  # scale the wave to the sit pose's size
 print("wave scale", round(k, 3))
 cut[EXTRA] = [rescale(f, k) for f in wave]
+# the sheet draws the walk and run rows smaller than the other poses: scale them up so her size
+# stays the same (measured by matching her side-view head against the standing sitdown frame)
+ROW_SCALE = {"walk": 1.17, "run": 1.27}
+for name, s in ROW_SCALE.items():
+    cut[name] = [rescale(f, s) for f in cut[name]]
 for name in cut:  # crop the work canvas back to the final height
     cut[name] = [f[CUT_H - CANVAS_H:] for f in cut[name]]
     for f in cut[name]:
